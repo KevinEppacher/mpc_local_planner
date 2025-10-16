@@ -4,7 +4,7 @@ from rclpy.node import Node
 from rclpy.duration import Duration
 from tf2_ros import Buffer, TransformListener
 from nav_msgs.msg import Odometry, OccupancyGrid
-from geometry_msgs.msg import TwistStamped, PoseArray, PoseStamped, Point
+from geometry_msgs.msg import TwistStamped, PoseArray, PoseStamped, Point, Twist
 from visualization_msgs.msg import Marker, MarkerArray
 from std_msgs.msg import ColorRGBA
 import tf_transformations
@@ -41,7 +41,7 @@ class LocalPlannerNode(Node):
         self.current_pose = None
 
         # io
-        self.cmd_vel_pub  = self.create_publisher(TwistStamped, "/cmd_vel", 10)
+        self.cmd_vel_pub  = self.create_publisher(Twist, "/cmd_vel", 10)
         self.horizon_pub  = self.create_publisher(PoseArray, "horizon", 10)
         self.ref_pub      = self.create_publisher(PoseArray, "reference", 10)
         self.viz_pub      = self.create_publisher(MarkerArray, "/mpc/obstacle_viz", 10)
@@ -136,13 +136,13 @@ class LocalPlannerNode(Node):
 
     # -------- small helpers for publishing & timing --------
     def _publish_cmd(self, v: float, w: float):
-        cmd = TwistStamped()
-        cmd.header.stamp = self.get_clock().now().to_msg()
-        cmd.header.frame_id = self.parent_frame
+        cmd = Twist()
+        # cmd.header.stamp = self.get_clock().now().to_msg()
+        # cmd.header.frame_id = self.parent_frame
         v = max(self.controller.robot.v_min, min(self.controller.robot.v_max, v))
         w = max(self.controller.robot.w_min, min(self.controller.robot.w_max, w))
-        cmd.twist.linear.x  = float(v)
-        cmd.twist.angular.z = float(w)
+        cmd.linear.x  = float(v)
+        cmd.angular.z = float(w)
         self.cmd_vel_pub.publish(cmd)
 
     def _publish_horizon(self, X_pred: torch.Tensor):

@@ -7,22 +7,21 @@ from ament_index_python.packages import get_package_share_directory
 from launch_ros.actions import Node
 
 def generate_launch_description():
-    pkg_name = 'mpc_local_planner'
 
-    robot_bringup_launch_path = os.path.join(
-        get_package_share_directory(pkg_name),
-        'launch',
-        'bringup.launch.py'
-    )
+    # robot_bringup_launch_path = os.path.join(
+    #     get_package_share_directory('mpc_local_planner'),
+    #     'launch',
+    #     'bringup.launch.py'
+    # )
 
     navigation_launch_path = os.path.join(
-        get_package_share_directory(pkg_name),
+        get_package_share_directory('mpc_local_planner'),
         'launch',
         'navigation_stack.launch.py'
     )
 
     mpc_parameters_path = os.path.join(
-        get_package_share_directory(pkg_name),
+        get_package_share_directory('mpc_local_planner'),
         'config',
         'mpc_params.yaml'
     )
@@ -33,19 +32,19 @@ def generate_launch_description():
         'mpc_local_costmap.launch.py'
     )
 
-    bringup = IncludeLaunchDescription(
-        PythonLaunchDescriptionSource(robot_bringup_launch_path)
-    )
+    # bringup = IncludeLaunchDescription(
+    #     PythonLaunchDescriptionSource(robot_bringup_launch_path)
+    # )
 
-    nav2 = IncludeLaunchDescription(
-        PythonLaunchDescriptionSource(navigation_launch_path)
-    )
+    # nav2 = IncludeLaunchDescription(
+    #     PythonLaunchDescriptionSource(navigation_launch_path)
+    # )
 
     mpc_local_costmap = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(mpc_local_costmap_launch_path)
     )
 
-    delayed_nav2 = TimerAction(period=4.0, actions=[nav2])
+    # delayed_nav2 = TimerAction(period=4.0, actions=[nav2])
 
     mpc_controller_node = Node(
         package='mpc_local_planner',
@@ -73,8 +72,8 @@ def generate_launch_description():
 
 
     ld = LaunchDescription()
-    ld.add_action(bringup)
-    ld.add_action(delayed_nav2)
+    # ld.add_action(bringup)
+    # ld.add_action(delayed_nav2)
     ld.add_action(mpc_controller_node)
     ld.add_action(mpc_local_costmap)
     ld.add_action(goal_to_plan_node)

@@ -49,3 +49,9 @@ qtcreator-*
 
 # Catkin custom files
 CATKIN_IGNORE
+
+/build/
+/log/
+/install/
+
+isaac_sim/usd/mpc_planner_demo/

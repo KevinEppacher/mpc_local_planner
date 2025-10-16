@@ -65,7 +65,7 @@ mpc:
         # base_frame: the robot's base frame id used for TF and commands
         base_frame: "base_link"
         # footprint_radius: nominal robot footprint radius [m]
-        footprint_radius: 0.18
+        footprint_radius: 0.35
         # parent_frame: global/frame used for planning (typically 'map')
         parent_frame: "map"
 

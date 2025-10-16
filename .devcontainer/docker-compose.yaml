@@ -18,7 +18,7 @@ services:
               count: 1
               capabilities: [gpu]
     volumes:
-      - ../../ros2_ws:/app
+      - ../../mpc_local_planner:/app
       - /tmp/.X11-unix:/tmp/.X11-unix
       - $XAUTHORITY:/root/.Xauthority
     environment:
